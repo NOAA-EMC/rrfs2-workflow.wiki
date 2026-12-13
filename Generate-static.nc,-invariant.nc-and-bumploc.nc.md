@@ -1,18 +1,18 @@
 invariant.nc will be different for different INPUT source models (GFS, GEFS, RAP, etc).
 
-# 1. clone and build rrfs-workflow
+# 1. clone and build rrfs2-workflow
 # 2. get the grid.nc and graph.info files
 There are different methods to generate target `grid.nc` and `graph.info` files.    
 This page assumes they are already available, for example `ar3.5km.grid.nc` and `ar3.5km.graph.info`.    
 <br>
-Copy the files to `rrfs-workflow/fix` as follows:
+Copy the files to `rrfs2-workflow/fix` as follows:
 ```
 cp ar3.5km.grid.nc to fix/ar3.5km
 cp ar3.5km.graph.info to fix/graphinfo
 ```
-Follow [this wiki page](https://github.com/NOAA-EMC/rrfs-workflow/wiki/generate-new-partition-graphinfo-files) to generate needed graphinfo partition files to be used in the subsequent steps.
+Follow [this wiki page](https://github.com/NOAA-EMC/rrfs2-workflow/wiki/generate-new-partition-graphinfo-files) to generate needed graphinfo partition files to be used in the subsequent steps.
 
-# 3. Set up an rrfs-workflow experiment for generating `static.nc` and `ugwp_oro_data.nc`
+# 3. Set up an rrfs2-workflow experiment for generating `static.nc` and `ugwp_oro_data.nc`
 ### 3.1. start from a template exp file, such as exp/exp.conus12km
 Set `MESH_NAME`, `COLDSTART_CYCS_DO_DA=true` (if generating bumploc.nc) and other variables as needed. 
 Then run `setup_rocoto.py` to set up an experiment
@@ -36,7 +36,7 @@ bkg_rrun 202405060000
 ### 3.4. copy `static.nc` and `ugwp_oro_data.nc` out of the IC task run directory to `fix/meshes`
 Eg:
 ```
-cd /gpfs/f6/arfs-gsl/world-shared/gge/rrfs2/PR2rrfs-workflow/ea5km/stmp/20240506/rrfs_ic_00_v2.1.2/det/ic_00
+cd /gpfs/f6/arfs-gsl/world-shared/gge/rrfs2/PR2rrfs2-workflow/ea5km/stmp/20240506/rrfs_ic_00_v2.1.2/det/ic_00
 cp static.nc $HOMErrfs/fix/ar3.5km/ar3.5km.static.nc
 cp ugwp_oro_data.nc $HOMErrfs/fix/ar3.5km/ar3.5km.ugwp_oro_data.nc
 ```
@@ -60,7 +60,7 @@ rboot 202405060000 ic
 ### 4.3. copy `invariant.nc` out of the IC task run directory to `fix/meshes`
 Eg:
 ```
-cd /gpfs/f6/arfs-gsl/world-shared/gge/rrfs2/PR2rrfs-workflow/ea5km/stmp/20240506/rrfs_ic_00_v2.1.2/det/ic_00
+cd /gpfs/f6/arfs-gsl/world-shared/gge/rrfs2/PR2rrfs2-workflow/ea5km/stmp/20240506/rrfs_ic_00_v2.1.2/det/ic_00
 cp invariant.nc $HOMErrfs/fix/ar3.5km/ar3.5km.invariant.nc_L60_GFS
 ```
 NOTE: (1). need to add the associated mesh name, vertical level (eg. `L60`) and external model (eg, `GFS`, `GEFS`, etc).    
@@ -70,7 +70,7 @@ NOTE: (1). need to add the associated mesh name, vertical level (eg. `L60`) and 
 # 5. Generate new bumploc NICAS files
 ### 5.1. Restore `parm/` changes made in previous steps
 ```
-cd rrfs-workflow
+cd rrfs2-workflow
 git checkout parm scripts
 ```
 ### 5.2. Prepare for the `jedivar` task
@@ -87,7 +87,7 @@ bkg_rrun 202405060000
 ### 5.3. Copy bumploc files out of the JEDIVAR task run directory to `fix/bumploc`
 Eg.
 ```
-cd /gpfs/f6/arfs-gsl/world-shared/gge/rrfs2/PR2rrfs-workflow/test3p5km/stmp/20240506/rrfs_jedivar_00_v2.1.2/det/jedivar_00
+cd /gpfs/f6/arfs-gsl/world-shared/gge/rrfs2/PR2rrfs2-workflow/test3p5km/stmp/20240506/rrfs_jedivar_00_v2.1.2/det/jedivar_00
 mkdir ar3.5km_L60_800_401km11levels
 mv bumploc*.nc ar3.5km_L60_800_401km11levels/
 mv ar3.5km_L60_800_401km11levels $HOMErrfs/fix/ar3.5km/bumploc
