@@ -34,7 +34,7 @@ This file defines `DEADLINE` and `STARTTIME` for rocoto-based realtime runs, not
 This config file provides a centralized location to configure options for chemistry applications. Some settings can be reconfigured in this file to meet the chemistry need. This file takes effect only when `DO_CHMISTRY` is set to `true` in the exp file. 
 
 ### config.override
-This file is optional and will NOT be included in rrfs-workflow. But users can link their own `config.override` to `workflow/config_resources` and `setup_rocoto.py` will use all variables in this file to override their previous settings. This file is useful for running other meshes not maintained by the authoritative rrfs-workflow (such as ar3.5km, ea5km, eu12km, etc).   
+This file is optional and will NOT be included in rrfs2-workflow. But users can link their own `config.override` to `workflow/config_resources` and `setup_rocoto.py` will use all variables in this file to override their previous settings. This file is useful for running other meshes not maintained by the authoritative rrfs2-workflow (such as ar3.5km, ea5km, eu12km, etc).   
 
 Users who use `config.override` are expected to understand the cascade config structure and use it carefully to avoid unexpected results. Especially, don't override top-level variables, such as `EXP_NAME, EXPDIR, COMROOT, NET, VERSION, RUN, TAG, WGF, DO_ENSEMBLE, etc`, which should be configured in the exp files. Also, if a variable is used to define other variables in the exp file, all related variables should be overwritten.     
 
