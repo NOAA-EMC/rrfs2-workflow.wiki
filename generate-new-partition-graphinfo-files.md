@@ -1,7 +1,7 @@
 Example:
 
 ```
-source rrfs-workflow/workflow/tools/load_rrfs.sh
+source rrfs2-workflow/workflow/tools/load_rrfs.sh
 module load metis
 gpmetis -minconn -contig -niter=200 conus3km.graph.info 80
 gpmetis -minconn -contig -niter=200 conus3km.graph.info 40
