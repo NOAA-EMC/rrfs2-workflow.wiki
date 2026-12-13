@@ -1,7 +1,7 @@
 If one wants to do satellite radiance DA, one must prepare the initial satbias files correctly based on the experiment setup.  
 
 The initial satbias files may be copied from previous RRFS.v2 runs (retrospective, realtime, or operational runs).  
-If none of the above is available, rrfs-workflow will use the staged satbias files under `${FIXrrfs}/satbias_init`.
+If none of the above is available, rrfs2-workflow will use the staged satbias files under `${FIXrrfs}/satbias_init`.
 
 To prepare the initial satbias files, one will need to run the following commands before running the ROCOTO workflow.
 ```
@@ -22,7 +22,7 @@ If we don't do DA updates at the cold start cycles, `YYYYMMDDHH` equals to the f
 
 #### (3). What about real-time runs?
 Real-time runs can look back 5 cycles to find satbias files. So, real-time POCs only need to make sure there are satbias files available in the past 5 cycles.   
-In the situation when we bump the version number of rrfs-workflow or rrfs-workflow stops for more than 5 hours, real-time POCs can utilize the `prep_satbias.sh` tool as well, following the above step.
+In the situation when we bump the version number of rrfs2-workflow or rrfs2-workflow stops for more than 5 hours, real-time POCs can utilize the `prep_satbias.sh` tool as well, following the above step.
 
 ### 2. How to determine the above `[satbias_path]` parameter for retros?  
 This parameter is optional. If it is missing, `prep_satbias.sh` will copy staged satbias files from `${FIXrrfs}/satbias_init`.  
