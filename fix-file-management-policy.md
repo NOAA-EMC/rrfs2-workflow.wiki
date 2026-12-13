@@ -13,9 +13,9 @@ FIX_RRFS Locations at different HPCs:
 * **Orion and Hercules**: /work/noaa/rtrr/FIX_RRFS2  
 * **GaeaC6**: /gpfs/f6/bil-fire10-oar/world-shared/role.rrfsfix/FIX_RRFS2  
 
-The "init.sh" script under rrfs-workflow/workflow/ush will create correct links based on the current HPC platform.      
+The "init.sh" script under rrfs2-workflow/workflow/ush will create correct links based on the current HPC platform.      
    * The build step will run "init.sh" automatically.
-   * If cloning the "rrfs-workflow" independently, one needs to run "init.sh" first
+   * If cloning the "rrfs2-workflow" independently, one needs to run "init.sh" first
    * If fix/INIT_DONE exists, it means the local work copy has already initialized fix/.
    * setup_rocoto.py will also run "init.sh".
 
@@ -37,7 +37,7 @@ or
 `FIX_RRFS2/meshes/conus3km.invariant.nc_L60_RAP.20250405`
          
 2. make links through `.agent`:  
-under rrfs-workflow/fix/meshes     
+under rrfs2-workflow/fix/meshes     
 `ln -snf ../.agent/meshes/conus3km.invariant.nc_L60_RAP.20250405 conus3km.invariant.nc_L60_RAP`     
         
 3. 
@@ -57,7 +57,7 @@ or
 Don't use a linked directory as we cannot track individual files inside a linked directory.    
 Instead, create a corresponding directory and link files under that directory.  
 
-If we will not track individual files for a group of fix files in rrfs-workflow anyway, we can create a directory link (such as crtm)
+If we will not track individual files for a group of fix files in rrfs2-workflow anyway, we can create a directory link (such as crtm)
 
 # Level-2 Management
 This step utilizes the [git-mega-rrfs](https://github.com/git-mega/git-mega-rrfs) tool to track the binary fix file change history in the [FIX_RRFS2](https://github.com/RRFSx/FIX_RRFS2) repository. This step is behind the scenes and should be transparent to most developers/users. Only a few fix file managers have to deal with this.  
