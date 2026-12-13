@@ -1,11 +1,11 @@
-rrfs-workflow can run on different meshes (or domains).    
+rrfs2-workflow can run on different meshes (or domains).    
 By default, it provides `conus3km`, `conus12km` and `na12km` meshes on all supported platforms.    
 
 Besides the above default meshes, so far, it is known that users have been running the following domains, `south3.5km`, `ea5km`, `ar3.5km`, `global-15-3km`, `eu12km`, `sf1km`, etc.
 
-## 1. add a new mesh into rrfs-workflow
+## 1. add a new mesh into rrfs2-workflow
 
-To add a new domain in rrfs-workflow, one will need to prepare the following files under a directory named as `${MESH_NAME}` and then link this directory to under `FIXrrfs/`:
+To add a new domain in rrfs2-workflow, one will need to prepare the following files under a directory named as `${MESH_NAME}` and then link this directory to under `FIXrrfs/`:
 ```
 ${MESH_NAME}.grid.nc
 ${MESH_NAME}.static.nc
@@ -17,7 +17,7 @@ graphinfo/
     ${MESH_NAME}.graph.info.${ranks}
     ......
 ```
-NOTE: follow [this wiki](https://github.com/NOAA-EMC/rrfs-workflow/wiki/Generate-static.nc,-invariant.nc-and-bumploc.nc) to generate `static.nc`, `invariant.nc` and bumploc files when needed.
+NOTE: follow [this wiki](https://github.com/NOAA-EMC/rrfs2-workflow/wiki/Generate-static.nc,-invariant.nc-and-bumploc.nc) to generate `static.nc`, `invariant.nc` and bumploc files when needed.
 
 If doing the ensemble bump localization in the 3DEnVAR part, add the following files:
 ```
@@ -35,7 +35,7 @@ NOTE: replace `${MESH_NAME}` with the actual value, `${ranks}` with the number o
 
 One can also add an optional `misc` to hold information relevant to this mesh, such as how this mesh is generated, etc.
 
-In rrfs-workflow, need to add one section into `config_resources/config.meshdep`. Here is an example:
+In rrfs2-workflow, need to add one section into `config_resources/config.meshdep`. Here is an example:
 ```
 elif [[ ${MESH_NAME} == "ar3.5km" ]]; then
   export FCST_DT=25
