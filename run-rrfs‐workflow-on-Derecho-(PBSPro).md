@@ -1,4 +1,4 @@
-Running rrfs-workflow on NCAR's Supercomputer `Derecho` will be the same as doing it on NOAA's RDHPCS in most parts.
+Running rrfs2-workflow on NCAR's Supercomputer `Derecho` will be the same as doing it on NOAA's RDHPCS in most parts.
 
 But Derecho uses the `PBSPro` job scheduler system instead of Slurm, there are a few differences as noted below:
 
