@@ -1,10 +1,10 @@
-Most steps follow the same instructions as regular rrfs-workflow with some special options or configurations at some steps.    
+Most steps follow the same instructions as regular rrfs2-workflow with some special options or configurations at some steps.    
 
 # 1. Build
 ```
 which git-lfs 2>/dev/null ||  module load git-lfs
-GIT_LFS_SKIP_SMUDGE=1 git clone -b rrfs-mpas-jedi --recursive https://github.com/NOAA-EMC/rrfs-workflow
-cd rrfs-workflow/sorc
+GIT_LFS_SKIP_SMUDGE=1 git clone -b rrfs-mpas-jedi --recursive https://github.com/NOAA-EMC/rrfs2-workflow
+cd rrfs2-workflow/sorc
 ./build.all noda
 ```
 **NOTE**:  
@@ -28,7 +28,7 @@ To facilitate this process, one can run such as `tools/chem_coldstart_exp_tweak.
 
 2. For simplicity or easier to reuse, one can combine `exp.conus12km` and `config.chemistry` into one file (such as [exp.dev2](https://github.com/wx-workflow/exp_depot/blob/main/dev2/exp.dev2_ursa)) and use this file directly without `config.chemistry`. In this situation, be sure to remove `config.chemistry` from the current directory otherwise it may unexpectedly overwrite some settings in exp.dev2.
 
-The other procedures/steps are the same as running regular RRFS experiments in this documentation [link](https://github.com/NOAA-EMC/rrfs-workflow/blob/rrfs-mpas-jedi/doc/build_and_run.md)
+The other procedures/steps are the same as running regular RRFS experiments in this documentation [link](https://github.com/NOAA-EMC/rrfs2-workflow/blob/rrfs-mpas-jedi/doc/build_and_run.md)
 
 # 3. Under the hood
 ### 3.1 The RAVE_dummy file
@@ -52,7 +52,7 @@ Gaea: /gpfs/f6/drsa-fire3/world-shared/cheMPAS-Fire/input
 ```
 
 ### 3.4 Cycling chemistry species from restart files during cold start cycles
-After the merge of PR https://github.com/NOAA-EMC/rrfs-workflow/pull/1748/, all aerosol tracers are cycled during cold start hours from restart files in prep_ic task. In order to run the first cold start, one has to take one of the two options below: 
+After the merge of PR https://github.com/NOAA-EMC/rrfs2-workflow/pull/1748/, all aerosol tracers are cycled during cold start hours from restart files in prep_ic task. In order to run the first cold start, one has to take one of the two options below: 
 
 Option 1: Stage restart files. Note that fire emission process look back 24 hours (EBB 2, not available yet; current EBB 1 take smoke emissions directly from RAVE) to generate new emission data, if you want to restart several test experiments from the same start state, please link or copy one full day of control run. More details coming soon after the merge. 
 
