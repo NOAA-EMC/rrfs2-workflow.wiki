@@ -2,7 +2,7 @@ Generally, we are expected to set `KEEPDATA=NO` when running rrfsv2 experiments 
 
 But one may want to keep `DATA` for a specific task in the debugging process. For example, we may want to keep all JEDIVAR task run directories for further examination.
 
-PR https://github.com/NOAA-EMC/rrfs-workflow/pull/1013 introduced this capability.
+PR https://github.com/NOAA-EMC/rrfs2-workflow/pull/1013 introduced this capability.
 
 Each task can define its own `KEEPDATA` value.
 One can set `KEEPDATA[_TASKID]` variables as needed in the exp setup files.
