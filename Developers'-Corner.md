@@ -6,7 +6,7 @@ _We try to understand these variables from our perspective. Correct us if not ri
     
 `NET`: A reserved variable in the NCO implementation standards, it is `rrfs` for the RRFS system and `rtma` for the 3DRTMA system.
 
-`MESH_NAME`: different domain, grid configurations of a model, such as conus12km, conus3km, atl12km, etc. `MESH_NAME` is a keyword in rrfs-workflow, it is fixed but we have a few choices when setting up an experiment.    
+`MESH_NAME`: different domain, grid configurations of a model, such as conus12km, conus3km, atl12km, etc. `MESH_NAME` is a keyword in rrfs2-workflow, it is fixed but we have a few choices when setting up an experiment.    
     
 `RUN`: the top-level subcomponents of a system, for example, for GFS, `RUN` can be `gfs`, `gdas`, `enkfgdas`, `ocean`, etc. For RRFS, we may have `rrfs`, `enkfrrfs`, `firewx`, etc. This is set automatically in runtime, users don't configure it.    
     
@@ -28,7 +28,7 @@ _We try to understand these variables from our perspective. Correct us if not ri
     
 `KEEPDATA`: specifies whether or not the working directory should be kept upon the completion of a job.   
 
-#### 1.3 rrfs-workflow standard variables:
+#### 1.3 rrfs2-workflow standard variables:
 `EXPDIR`:  The experiment directory which contains `rrfs.xml`, `exp.setup` and a `config/` directory   
 `VERSION`:  The system version number    
 `MACHINE`:  The machine name, such as `jet``hera`, `orion`, `hercules`, all in lower cases    
@@ -63,7 +63,7 @@ or
 #### 2.4 `YES/NO` only applies to the `KEEPDATA` variable, which is an NCO rule.
 
 #### 2.5 In the bash scripts, we use `${var^^}` to convert inputs to the upper case
-We compare the converted upper cases to `TRUE/FALSE` or `YES/NO`. This makes the scripts more robust and is a preferred way in rrfs-workflow.
+We compare the converted upper cases to `TRUE/FALSE` or `YES/NO`. This makes the scripts more robust and is a preferred way in rrfs2-workflow.
 
 ### 3. tips
 #### 3.1 `export FCST_ONLY=${FCST_ONLY:-false}`
@@ -84,7 +84,7 @@ ${NDATE} -003 2024052700 # result: 2024052621
 ```
 
 ### 4. coordinating the operation part and the develop part
-For differences between the operation and develop part, check [this link](https://github.com/NOAA-EMC/rrfs-workflow/issues/437)  
+For differences between the operation and develop part, check [this link](https://github.com/NOAA-EMC/rrfs2-workflow/issues/437)  
     
 To accommodate those differences, the following measures are considered:   
     
@@ -92,12 +92,12 @@ To accommodate those differences, the following measures are considered:
     
 4.2. The rocoto workflow management software does not provide some job card variables as ecflow. To compensate for this, a `workflow/sideload/launch.sh` script is added to mimic the ecflow behavior and provide a switch which routes a task to either J-jobs or non-NCO tasks   
    
-4.3 We use links to manage fix files ([more detailed information here](https://github.com/NOAA-EMC/rrfs-workflow/wiki/fix-file-management-policy). In NCO implementation, do something as follows:   
+4.3 We use links to manage fix files ([more detailed information here](https://github.com/NOAA-EMC/rrfs2-workflow/wiki/fix-file-management-policy). In NCO implementation, do something as follows:   
  `cp -rpL fix fix2; rm -rf fix; mv fix2 fix`  
 will make a hard copy of fix files needed for `operation`    
     
 4.4. In order to separate concerns and only export required environmental variables for a task at runtime, a cascade config structure will be adopted. Resource configuration (such as `ACCOUNT, QUEUE, PARTITION, RESERVATION, NODES, WALLTIME, NATIVE, MEMORY
-` etc) are only needed in the experiment setup process and will be separated from the runtime configuration. [More detailed information here](https://github.com/NOAA-EMC/rrfs-workflow/wiki/The-cascade-config-structure).  
+` etc) are only needed in the experiment setup process and will be separated from the runtime configuration. [More detailed information here](https://github.com/NOAA-EMC/rrfs2-workflow/wiki/The-cascade-config-structure).  
 
 
 
