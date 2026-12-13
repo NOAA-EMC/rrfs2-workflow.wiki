@@ -1,5 +1,5 @@
 1. Adopt the [NCO standards](https://www.nco.ncep.noaa.gov/idsb/implementation_standards/ImplementationStandards.v11.0.0.pdf), the [BASH shell style guide](https://google.github.io/styleguide/shellguide.html#s9-conclusion) and the [Python PEP 8 code style guide](https://peps.python.org/pep-0008/).   
-The following norm translates the above code standards to practical actionable items in rrfs-workflow.
+The following norm translates the above code standards to practical actionable items in rrfs2-workflow.
    
 2. Think big. The workflow will include complicated DA logics, different domains/resolutions (such as CONUS vs NA, 3km vs 12km, etc), spinup and prod cycles, ensemble components, chemistry components, RTMA applications, etc.
 3. The core of the workflow will only focus on the NCO naming convention for all existing operational products (such as gfs grib2 files, etc). Uses may develop scripts to use hard or soft links to convert users' specific naming conventions to match the NCO standard.
@@ -79,7 +79,7 @@ cyc=03
 16. All tasks have input and output data streams, from/to either `com` or `umbrella` 
 
 17. The working directory should be defined by the ${DATA} variable. In NCO, a working directory will be removed immediately after a job is completed successfully (it will be kept automatically if a job fails). Users can set `KEEPDATA=YES` to keep working directories for debugging purpose.    
-In the rrfs-workflow, users can further choose to keep data for individual tasks by setting such as `KEEPDATA_jedivar=YES`.
+In the rrfs2-workflow, users can further choose to keep data for individual tasks by setting such as `KEEPDATA_jedivar=YES`.
 
 18. In scripts or config files, except for a few exceptions due to NCO practices (such as `cyc`), a variable whose name starts with upper cases is assumed to be exported to a subshell (such as `LBC_OFFSET_HRS`, `COMINgfs`, etc) while all lower cases mean a temporary variable that is only visible to the script defining it and will not go into sub-shells
 
@@ -95,13 +95,13 @@ In the rrfs-workflow, users can further choose to keep data for individual tasks
     
 **24. Use nouns for task names, and avoid verbs as much as possible.**
 
-25. rrfs-workflow adopts a config cascade and a resource environmental variable cascade so that one can optionally fine-tune settings for individual tasks.  
+25. rrfs2-workflow adopts a config cascade and a resource environmental variable cascade so that one can optionally fine-tune settings for individual tasks.  
 For example:
 To get the walltime setting for a spinup forecast job, the workflow checks the following variables in this order:  
 `WALLTIME_FCST_SPINUP, WALLTIME_FCST, WALLTIME`   
-until a variable is defined. Check [this link](https://github.com/rrfsx/rrfs-workflow/wiki/The-cascade-config-structure) for more information.
+until a variable is defined. Check [this link](https://github.com/NOAA-EMC/rrfs2-workflow/wiki/The-cascade-config-structure) for more information.
     
-26. rrfs-workflow uses the powerful but, at the same time, intuitive Python language to generate the rocoto workflow (and potentially the ecflow, cylc workflow in the future) directly. This enables us be able to handle complicated DA/workflow logics and still keep things simple and manageable. 
+26. rrfs2-workflow uses the powerful but, at the same time, intuitive Python language to generate the rocoto workflow (and potentially the ecflow, cylc workflow in the future) directly. This enables us be able to handle complicated DA/workflow logics and still keep things simple and manageable. 
 
 27. Use 4 spaces for indentation in Python and 2 spaces in BASH scripts. Avoid using TABs.
     
