@@ -1,6 +1,6 @@
 Currently, the UFS_MPAS rrfs2-workflow only supports coldstart-only experiments.    
-The DA cycling are under active development and will be available in 1~2 month or so.     
-The ensemble capability will be available for testing in 3~6 months.    
+The DA cycling are under active development and will be available in 1\~2 month or so.     
+The ensemble capability will be available for testing in 3\~6 months.    
 
 ## 1. build rrfs2-workflow with UFS_MPAS
 Add `ufs` as an command line option to `build.all`, for example `build.all noda ufs` or `build.all ufs`    
@@ -21,7 +21,7 @@ Here is an example to run conus12km coldstart-only experiments:
 cd rrfs2-workflow/workflow
 cp exp/exp.conus12km .
    # change or add "export DO_UFS=true"  
-   # changes to do coldstart only: DO_IODA=false, DO_JEDI=false, DO_CYC=false
+   # disable DA cycling: DO_IODA=false, DO_JEDI=false, DO_CYC=false
    # remove this line: for i in {0..23..12}; do arr[$i]="12"; done # 12hr fcst every 12hrs
    # modify others as needed; usually need to change OPSROOT, ACCOUNT, QUEUE, PARTITION
 
@@ -30,4 +30,5 @@ source tools/load_pyDAmonitor.sh
 ```
 Here is a reference exp setup file: [exp.conus12km_ufs_coldstartonly](https://github.com/wx-workflow/exp_depot/blob/main/coldstart_only/exp.conus12km_ufs_coldstartonly), which ran successfully on gaeac6 and ursa
 
+## 3. Next
 And then all other things are the same as the standalone_MPAS rrfs2-workflow described in [this wiki page](https://github.com/NOAA-EMC/rrfs2-workflow/blob/rrfs-mpas-jedi/doc/build_and_run.md) 
