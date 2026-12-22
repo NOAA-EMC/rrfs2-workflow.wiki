@@ -1,7 +1,7 @@
 Currently, the UFS_MPAS rrfs2-workflow only supports coldstart-only experiments.    
 The DA cycling are under active development and will be available in 1\~2 month or so.     
 The ensemble capability will be available for testing in 3\~6 months.   
-Only tested on gaeac6 and ursa with oneapi. (gaeac7 should be able to run as well once ufs-weather-model is ported there) 
+Only tested on gaeac6, gaeac7, and ursa with Intel oneAPI.
 
 ## 1. build rrfs2-workflow with UFS_MPAS
 Add `ufs` as an command line option to `build.all`, for example `build.all noda ufs` or `build.all ufs`    
