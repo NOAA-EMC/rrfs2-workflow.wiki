@@ -3,7 +3,13 @@ The DA cycling are under active development and will be available in 1 month or 
 The ensemble capability will be available for testing in 2~3 months.    
 
 ## 1. build rrfs2-workflow with UFS_MPAS
-Add `ufs` as an command line option to `build.all`, for example `build.all noda ufs` or `build.all noda`
+Add `ufs` as an command line option to `build.all`, for example `build.all noda ufs` or `build.all ufs`    
+build.all will download ufs-weather-model on the fly if it does not exist under sorc/.    
+
+If users want to re-download ufs-weather-model, they need to rename/remove the existing ufs-weather-model/.
+
+If users want to user a different version of ufs-weather-model, they can rename/remove the existing ufs-weather-model and just git clone target version directly.    
+
 
 ## 2. run rrfs2-workflow with UFS_MPAS
 UFS_MPAS shares the same workflow interfaces and procedures with the standalone MPAS.    
