@@ -1,5 +1,7 @@
 [build and run rrfs-mpas-jedi experiments](https://github.com/NOAA-EMC/rrfs2-workflow/blob/rrfs-mpas-jedi/doc/build_and_run.md)
 
+[build and run UFS_MPAS rrfs2 experiments](https://github.com/NOAA-EMC/rrfs2-workflow/wiki/build-and-run-UFS_MPAS-rrfs2-experiments)
+
 [**rrfs2‐workflow code norm**](code-norms)    
 
 [RRFSv2 YAML convention](RRFSv2-YAML-convention)
