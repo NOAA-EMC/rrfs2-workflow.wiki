@@ -11,7 +11,7 @@ If users want to re-download ufs-weather-model, they need to rename/remove the e
 If users want to user a different version of ufs-weather-model, they can rename/remove the existing ufs-weather-model and just git clone target version directly.    
 
 
-## 2. run rrfs2-workflow with UFS_MPAS
+## 2. Setup rrfs2-workflow with UFS_MPAS
 UFS_MPAS shares the same workflow interfaces and procedures with the standalone MPAS.    
 User can reuse any existing exp setup files.    
 Adding `export DO_UFS=true` to an exp setup file and `setup_rocoto.py` will set up a UFS_MPAS-enabled rrfs2 workflow.    
